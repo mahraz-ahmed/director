@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="director" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon-180.png" />
+  <title>director</title>
+  <link rel="preload" href="/fonts/Outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="login" hidden>
+    <img class="logo login-logo" src="/logo.svg" alt="" width="56" height="56" />
+    <h1>director</h1>
+    <a id="google-btn" href="/api/auth/google/start">Continue with Google</a>
+    <p class="muted">Only asks Google who you are. director can't see anything else in your account.</p>
+    <form id="dev-login" hidden>
+      <input id="dev-email" type="email" placeholder="Dev sign-in: allowed email" required />
+      <button type="submit">Dev sign-in</button>
+    </form>
+    <p id="login-error"></p>
+  </div>
+
+  <div id="app">
+    <header>
+      <div class="brand">
+        <img class="logo" src="/logo.svg" alt="" width="30" height="30" />
+        <div class="brand-text">
+          <h1>director</h1>
+          <span id="version" class="muted"></span>
+          <span id="status"></span>
+        </div>
+      </div>
+      <button id="settings-btn" class="icon-btn" aria-label="Settings" aria-expanded="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h7M12 4.5h2M2 11.5h2M7 11.5h7"/><circle cx="10.5" cy="4.5" r="1.5"/><circle cx="5.5" cy="11.5" r="1.5"/></svg></button>
+    </header>
+
+    <section id="settings" data-pane="" hidden>
+      <div class="s-bar">
+        <button id="settings-back" class="icon-btn" aria-label="Back">‹</button>
+        <h2 id="settings-title">Settings</h2>
+        <button id="settings-close" class="icon-btn" aria-label="Close settings">✕</button>
+      </div>
+      <div class="s-body">
+        <nav id="settings-menu" aria-label="Settings sections">
+          <button type="button" data-pane="priorities"><span class="s-ico"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4h8M6 8h8M6 12h8M2 4h.01M2 8h.01M2 12h.01"/></svg></span><span class="s-text"><b>Priorities</b><small id="sm-priorities"></small></span><span class="chev">›</span></button>
+          <button type="button" data-pane="about"><span class="s-ico"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 14c.5-2.6 2.4-4 5-4s4.5 1.4 5 4"/></svg></span><span class="s-text"><b>About you</b><small id="sm-about"></small></span><span class="chev">›</span></button>
+          <button type="button" data-pane="calendars"><span class="s-ico"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg></span><span class="s-text"><b>Calendars</b><small id="sm-calendars"></small></span><span class="chev">›</span></button>
+          <button type="button" data-pane="suggest"><span class="s-ico"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.3 3.2L12.5 6.5 9.3 7.8 8 11 6.7 7.8 3.5 6.5l3.2-1.3zM12.5 11v3M11 12.5h3"/></svg></span><span class="s-text"><b>Task suggestions</b><small id="sm-suggest"></small></span><span class="chev">›</span></button>
+          <button type="button" data-pane="themes"><span class="s-ico"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2v12"/><path d="M8 2a6 6 0 0 1 0 12" fill="currentColor"/></svg></span><span class="s-text"><b>Themes</b><small id="sm-themes"></small></span><span class="chev">›</span></button>
+          <button type="button" data-pane="planning"><span class="s-ico"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/></svg></span><span class="s-text"><b>Day planning</b><small id="sm-planning"></small></span><span class="chev">›</span></button>
+          <button type="button" data-pane="key"><span class="s-ico"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="10.5" r="2.5"/><path d="M7.4 8.6L13.5 2.5M11 5l1.8 1.8M9.5 6.5l1.2 1.2"/></svg></span><span class="s-text"><b>API key</b><small id="sm-key"></small></span><span class="chev">›</span></button>
+          <button type="button" data-pane="account"><span class="s-ico"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></span><span class="s-text"><b>Account and data</b><small id="sm-account"></small></span><span class="chev">›</span></button>
+          <button type="button" data-pane="guide"><span class="s-ico"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M6.3 6.2a1.8 1.8 0 1 1 2.5 1.7c-.5.3-.8.6-.8 1.2M8 11.5h.01"/></svg></span><span class="s-text"><b>Setup and tutorial</b><small id="sm-guide"></small></span><span class="chev">›</span></button>
+          <button type="button" data-pane="changelog"><span class="s-ico"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.2V11M8 5h.01"/></svg></span><span class="s-text"><b>What's new</b><small id="sm-changelog"></small></span><span class="new-dot" id="cl-dot" hidden></span><span class="chev">›</span></button>
+        </nav>
+        <div id="settings-panes">
+          <div class="spane" data-pane="priorities" hidden>
+      <div id="prio-form">
+        <label>Your priorities</label>
+        <ul id="prio-list"></ul>
+        <div class="key-row">
+          <button type="button" id="prio-add" class="mini">Add priority</button>
+          <button type="button" id="prio-assign" class="mini assign-btn" title="Ask director to file your open tasks under these">Sort my tasks into these</button>
+          <button type="button" id="prio-reset" class="mini">Use examples</button>
+          <button type="button" id="prio-clear" class="mini danger">Clear all</button>
+        </div>
+        <span class="muted">Your source of truth, most important first. director uses this order and the descriptions to file, prioritise and
+          schedule everything you dump, and the daily review plans your day around it so the priorities at the top aren't crowded
+          out. Synced with your account.</span>
+      </div>
+          </div>
+          <div class="spane" data-pane="about" hidden>
+            <div id="about-form">
+              <label>About you</label>
+              <span class="muted">The more director knows, the better the daily review and everything director sorts for you. All optional, all editable, and only used to plan for you.</span>
+              <div id="profile-fields"></div>
+              <label class="check"><input type="checkbox" id="auto-review" /> Show the daily review the first time I open director each day (after I wake up)</label>
+              <div class="key-row"><button type="button" id="review-now" class="mini">Run the daily review now</button></div>
+            </div>
+          </div>
+          <div class="spane" data-pane="calendars" hidden>
+      <form id="cal-form">
+        <label for="cal-input">Google Calendars</label>
+        <ul id="cal-list" hidden></ul>
+        <div class="key-row">
+          <input id="cal-input" type="url" autocomplete="off" placeholder="Secret address in iCal format" />
+          <button type="submit" class="mini">Add</button>
+        </div>
+        <span class="muted">In Google Calendar on a computer: Settings → click your calendar → Integrate calendar →
+          copy "Secret address in iCal format". Add as many calendars as you like. Read-only: director never changes them.</span>
+      </form>
+          </div>
+          <div class="spane" data-pane="suggest" hidden>
+            <p class="muted">director reads your next week of calendar events (it needs a connected calendar and a Gemini key) and suggests tasks that follow these instructions. Suggestions show as cards in Today: Add or dismiss.</p>
+            <div id="suggest-fields"></div>
+          </div>
+          <div class="spane" data-pane="themes" hidden>
+            <div id="theme-form">
+              <label>Theme</label>
+              <div class="theme-opts">
+                <button type="button" class="theme-opt" data-theme-pick="dark"><span class="tp tp-dark"><i></i><i></i><i></i></span><b>Dark</b><small>The default</small></button>
+                <button type="button" class="theme-opt" data-theme-pick="light"><span class="tp tp-light"><i></i><i></i><i></i></span><b>Light</b><small>Bright background, dark text</small></button>
+                <button type="button" class="theme-opt" data-theme-pick="contrast"><span class="tp tp-contrast"><i></i><i></i><i></i></span><b>High contrast dark</b><small>Black, white text, strong outlines</small></button>
+              </div>
+            </div>
+          </div>
+          <div class="spane" data-pane="planning" hidden>
+      <div id="plan-form">
+        <label>Calendar planning</label>
+        <div class="key-row">
+          <span class="field">Fit tasks in until
+            <select id="plan-end">
+              <option value="1080">18:00</option><option value="1140">19:00</option><option value="1200">20:00</option>
+              <option value="1260">21:00</option><option value="1320">22:00</option><option value="1380">23:00</option>
+            </select></span>
+          <span class="field">Gap after events
+            <select id="plan-buffer">
+              <option value="0">none</option><option value="5">5 min</option><option value="10">10 min</option>
+              <option value="15">15 min</option><option value="30">30 min</option>
+            </select></span>
+        </div>
+        <span class="muted">Tasks without a set time are only scheduled before this, with a breather after meetings. Saved on this device.</span>
+      </div>
+      <div id="plan-profile-fields"></div>
+          </div>
+          <div class="spane" data-pane="key" hidden>
+      <form id="key-form">
+        <label for="key-input">API key <span id="key-state" class="muted"></span></label>
+        <div class="key-row">
+          <input id="key-input" type="password" autocomplete="off" placeholder="Paste your key" />
+          <button type="submit" class="mini">Save</button>
+          <button type="button" id="key-clear" class="mini danger">Clear</button>
+        </div>
+        <span class="muted">Stays on this device: it's never saved on the server (it's sent along with each request so the server can sort your dumps, then forgotten).</span>
+      </form>
+          </div>
+          <div class="spane" data-pane="account" hidden>
+      <div id="account-pane">
+        <span id="about" class="muted"></span>
+        <div class="settings-actions">
+          <button id="export-btn" class="mini" title="Download everything in your account as a JSON file">Export data</button>
+          <button id="logout-all-btn" class="mini" title="Ends every session of this account, on all your devices">Sign out everywhere</button>
+          <button id="logout-btn" class="mini">Log out</button>
+        </div>
+        <span class="muted">Export downloads all your items as a JSON file. “Sign out everywhere” ends this account's sessions on every device.</span>
+      </div>
+          </div>
+          <div class="spane" data-pane="guide" hidden>
+            <div id="guide-form">
+              <label>Setup and tutorial</label>
+              <span class="muted">New here, or want a refresher? Run the short setup again, or take the tour of how director works.</span>
+              <div class="key-row">
+                <button type="button" id="guide-setup-btn" class="mini">Run the setup</button>
+                <button type="button" id="guide-tour-btn" class="mini">Open the tutorial</button>
+              </div>
+            </div>
+          </div>
+          <div class="spane" data-pane="changelog" hidden>
+            <div id="changelog"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav id="tabs"></nav>
+
+    <main>
+      <section id="ram" class="panel">
+        <div class="panel-head">
+          <div class="ram-title">
+            <h2>Today <span class="muted"></span></h2>
+            <span id="ram-load" class="muted"></span>
+          </div>
+          <div class="head-right">
+            <button id="review-btn" class="mini" title="Daily review: plan your day with director">Review</button>
+            <div id="ram-view" class="view-toggle" role="tablist">
+              <button data-view="list">List</button>
+              <button data-view="calendar">Calendar</button>
+            </div>
+          </div>
+        </div>
+        <div id="ram-list"></div>
+        <div id="ram-cal" hidden></div>
+        <p id="ram-empty" class="empty">Nothing loaded for today. Pull tasks in from the Backlog with <b>→ Today</b>.</p>
+      </section>
+
+      <section id="storage" class="panel">
+        <div id="storage-tools" class="panel-head" hidden>
+          <button class="mini group-btn" hidden title="Group tasks that share an action, person or subject (your own categories are kept)">Auto-group</button>
+        </div>
+        <div id="project-tools" class="panel-head" hidden>
+          <div class="view-toggle" role="tablist">
+            <button data-parent="all">All</button>
+            <button data-parent="project">Projects</button>
+            <button data-parent="goal">Goals</button>
+          </div>
+        </div>
+        <div id="history-tools" class="panel-head" hidden>
+          <button id="clear-history" class="mini danger" title="Delete every finished and binned item">Clear history</button>
+        </div>
+        <ul id="bucket-list" class="list"></ul>
+        <div id="upcoming" hidden></div>
+        <p id="bucket-empty" class="empty">Nothing here yet.</p>
+      </section>
+    </main>
+
+    <section id="dump">
+      <div id="sorted"></div>
+      <div class="composer">
+        <svg class="icon composer-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+        <textarea id="dump-input" rows="1" enterkeyhint="send" aria-label="Dump anything"
+          placeholder="Dump anything…"></textarea>
+        <div class="composer-foot">
+          <span id="sorting" hidden>Sorting…</span>
+          <kbd class="composer-key" aria-hidden="true">/</kbd>
+          <button id="dump-btn" aria-label="Add"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.5M3.8 7.6L8 3.4l4.2 4.2"/></svg></button>
+        </div>
+      </div>
+      <p class="composer-hint">Enter to add · Shift+Enter for a new line</p>
+    </section>
+  </div>
+
+  <div id="note-modal" hidden></div>
+  <div id="tour" hidden role="dialog" aria-label="Tour"><div id="tour-spot" hidden></div><div id="tour-card"></div></div>
+  <div id="guide" hidden role="dialog" aria-modal="true" aria-label="Setup and tutorial"><div class="gd-panel" id="gd-panel"></div></div>
+  <div id="review" hidden role="dialog" aria-modal="true" aria-label="Daily review"><div class="rv-panel" id="rv-panel"></div></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Local secrets for `npm run dev` (copy to .dev.vars). In production, set them with `npx wrangler secret put`.
+
+# A long random string that signs login sessions (e.g. `openssl rand -base64 32`).
+SESSION_SECRET=
+# Comma-separated emails allowed to have an account. The FIRST one is the owner: it takes over any data that existed
+# before accounts, and may use GEMINI_API_KEY below.
+ALLOWED_EMAILS=you@gmail.com
+# Google sign-in (see README: Accounts). Not needed locally if you use the dev sign-in.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+# Local only: lets you sign in as an allowed email without Google. Ignored anywhere except localhost.
+DEV_LOGIN=1
+# Optional: a server-side Gemini key, used only for the owner. Everyone can save their own key in the browser instead.
+GEMINI_API_KEY=
